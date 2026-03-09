@@ -2,15 +2,15 @@ from hdbcli import dbapi
 
 try:
     conn = dbapi.connect(
-        address="45abb34c-b8ba-406a-8c9c-5ef5ee6b134b.hna1.prod-us10.hanacloud.ondemand.com",
+        address="",
         port=443,
         user="DBADMIN",
-        password="Codegod60801",
+        password="",
         encrypt=True,
         sslValidateCertificate=True
     )
 
-    print("✅ Connected to SAP HANA successfully")
+    print("Connected to SAP HANA successfully")
 
     cursor = conn.cursor()
     cursor.execute("SELECT CURRENT_TIMESTAMP FROM DUMMY")
@@ -21,5 +21,5 @@ try:
     conn.close()
 
 except dbapi.Error as e:
-    print("❌ Connection failed")
+    print("Connection failed")
     print("Error:", e)
